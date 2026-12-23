@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content'
+import SectionHeader from '../SectionHeader.astro'
+import ProjectCard from '../ProjectCard.astro'
+
+interface Props {
+  id?: string
+}
+
+const { id } = Astro.props
+
+const projects = (
+  await getCollection('projects', ({ data }) => data.featured && !data.draft)
+)
+  .sort((a, b) => b.data.year - a.data.year)
+  .slice(0, 4)
+---
+
+<section id={id} class="scroll-mt-20 py-16">
+  <SectionHeader label="work" />
+
+  {
+    projects.length > 0 ? (
+      <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        {projects.map((p) => (
+          <ProjectCard
+            href={`/projects/${p.slug}`}
+            title={p.data.title}
+            summary={p.data.summary}
+            tags={p.data.tags}
+          />
+        ))}
+      </div>
+    ) : (
+      <p class="mt-4 font-mono text-xs text-fg-subtle">
+        {/* TODO (owner): add featured projects in src/content/projects/ */}
+        TODO: featured projects will appear here.
+      </p>
+    )
+  }
+</section>
