@@ -1,16 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
+import Hero from '../components/sections/Hero.astro'
+import About from '../components/sections/About.astro'
+import RecentWork from '../components/sections/RecentWork.astro'
+import RecentWriting from '../components/sections/RecentWriting.astro'
+import CertsAndSkills from '../components/sections/CertsAndSkills.astro'
+import Contact from '../components/sections/Contact.astro'
 ---
 
 <BaseLayout>
-  <section class="py-16">
-    <p class="section-label">TODO</p>
-    <h1 class="mt-3 text-2xl tracking-tightish text-fg">
-      Scaffold is live.
-    </h1>
-    <p class="mt-3 max-w-prose text-sm text-fg-muted">
-      Home-page sections (Hero, About, RecentWork, RecentWriting,
-      CertsAndSkills, Contact) land in Phase 2.
-    </p>
-  </section>
+  <Hero />
+  <About id="about" />
+  <RecentWork id="work" />
+  <RecentWriting />
+  <CertsAndSkills />
+  <Contact id="contact" />
 </BaseLayout>

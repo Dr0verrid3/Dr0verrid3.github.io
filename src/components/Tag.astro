@@ -1,0 +1,31 @@
+---
+// Tag categories and their visual treatment per docs/design-system.md.
+// security/research/ctf/vuln-research -> accent; dev/note/tool/notes -> neutral.
+type TagName =
+  | 'security'
+  | 'research'
+  | 'ctf'
+  | 'vuln-research'
+  | 'dev'
+  | 'tool'
+  | 'note'
+  | 'notes'
+
+interface Props {
+  name: TagName | string
+}
+
+const { name } = Astro.props
+
+const ACCENT = new Set(['security', 'research', 'ctf', 'vuln-research'])
+const isAccent = ACCENT.has(name)
+---
+
+<span
+  class:list={[
+    'inline-flex items-center rounded-full px-2 py-0.5 font-mono text-xs',
+    isAccent ? 'bg-accent-muted text-accent' : 'bg-bg-muted text-fg-muted',
+  ]}
+>
+  {name}
+</span>

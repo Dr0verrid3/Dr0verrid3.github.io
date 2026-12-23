@@ -1,0 +1,104 @@
+---
+import { z } from 'astro:content'
+import SectionHeader from '../SectionHeader.astro'
+import certsRaw from '../../data/certs.json'
+import skillsRaw from '../../data/skills.json'
+
+interface Props {
+  id?: string
+}
+
+const { id } = Astro.props
+
+// Validate the owner-edited JSON at build time (content-model.md schemas).
+const certsSchema = z.array(
+  z.object({
+    name: z.string(),
+    issuer: z.string(),
+    year: z.number().int().optional(),
+    id: z.string().optional(),
+    url: z.string().url().optional(),
+    status: z.enum(['active', 'expired']).default('active'),
+  })
+)
+
+const skillsSchema = z.object({
+  offensive: z.array(z.string()),
+  defensive: z.array(z.string()),
+  dev: z.array(z.string()),
+  infra: z.array(z.string()),
+})
+
+const certs = certsSchema.parse(certsRaw)
+const skills = skillsSchema.parse(skillsRaw)
+
+const skillGroups = [
+  { label: 'offensive', items: skills.offensive },
+  { label: 'defensive', items: skills.defensive },
+  { label: 'dev', items: skills.dev },
+  { label: 'infra', items: skills.infra },
+] as const
+
+const hasSkills = skillGroups.some((g) => g.items.length > 0)
+---
+
+<section id={id} class="scroll-mt-20 py-16">
+  <div class="grid gap-6 md:grid-cols-2">
+    <!-- certs -->
+    <div>
+      <SectionHeader label="certifications" />
+      {
+        certs.length > 0 ? (
+          <ul class="mt-4 space-y-3">
+            {certs.map((c) => (
+              <li class="flex items-baseline justify-between gap-3 border-b border-border pb-3">
+                <span class="text-sm text-fg">
+                  {c.url ? (
+                    <a href={c.url} class="hover:text-accent" rel="noopener noreferrer" target="_blank">
+                      {c.name}
+                    </a>
+                  ) : (
+                    c.name
+                  )}
+                  <span class="text-fg-subtle"> &middot; {c.issuer}</span>
+                </span>
+                {c.year && <span class="font-mono text-xs text-fg-subtle">{c.year}</span>}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="mt-4 font-mono text-xs text-fg-subtle">
+            {/* TODO (owner): populate src/content/certs.json */}
+            TODO: certifications will appear here.
+          </p>
+        )
+      }
+    </div>
+
+    <!-- skills -->
+    <div>
+      <SectionHeader label="skills" />
+      {
+        hasSkills ? (
+          <div class="mt-4 grid grid-cols-2 gap-4">
+            {skillGroups.map((g) => (
+              <div>
+                <p class="section-label">{g.label}</p>
+                <ul class="mt-2 space-y-1">
+                  {g.items.map((s) => (
+                    <li class="font-mono text-xs text-fg-muted">{s}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p class="mt-4 font-mono text-xs text-fg-subtle">
+            {/* TODO (owner): populate src/content/skills.json */}
+            TODO: skills will appear here.
+          </p>
+        )
+      }
+    </div>
+  </div>
+</section>

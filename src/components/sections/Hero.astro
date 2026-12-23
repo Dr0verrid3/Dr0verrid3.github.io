@@ -1,0 +1,18 @@
+---
+import { SITE } from '../../consts'
+import TerminalPrompt from '../TerminalPrompt.astro'
+import Button from '../Button.astro'
+---
+
+<section class="px-0 pb-16 pt-12">
+  <TerminalPrompt command="whoami" />
+
+  <h1 class="mt-4 text-2xl tracking-tightish text-fg">{SITE.name}</h1>
+  <p class="mt-1 text-base text-fg-muted">{SITE.tagline}</p>
+  <p class="mt-1 font-mono text-xs text-fg-subtle">{SITE.location}</p>
+
+  <div class="mt-6 flex flex-wrap gap-3">
+    <Button href="#contact" variant="primary">get in touch</Button>
+    <Button href="/resume.pdf" variant="secondary" external>résumé</Button>
+  </div>
+</section>

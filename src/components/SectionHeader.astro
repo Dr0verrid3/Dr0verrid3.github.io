@@ -1,0 +1,24 @@
+---
+interface Props {
+  label: string
+  /** Optional "all →" style link on the right. */
+  allHref?: string
+  allLabel?: string
+}
+
+const { label, allHref, allLabel = 'all' } = Astro.props
+---
+
+<div class="flex items-baseline justify-between">
+  <p class="section-label">{label}</p>
+  {
+    allHref && (
+      <a
+        href={allHref}
+        class="inline-flex min-h-10 items-center font-mono text-xs text-accent hover:underline"
+      >
+        {allLabel} <span aria-hidden="true" class="ml-1">&rarr;</span>
+      </a>
+    )
+  }
+</div>

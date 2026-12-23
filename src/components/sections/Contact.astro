@@ -1,0 +1,43 @@
+---
+import { SITE } from '../../consts'
+import SectionHeader from '../SectionHeader.astro'
+import Button from '../Button.astro'
+
+interface Props {
+  id?: string
+}
+
+const { id } = Astro.props
+
+const hasLinkedin = SITE.linkedin !== 'TODO'
+---
+
+<section id={id} class="scroll-mt-20 py-16">
+  <SectionHeader label="contact" />
+
+  <p class="mt-4 max-w-prose text-base text-fg-muted">
+    Open to security roles and freelance work. The fastest way to reach me is
+    email.
+  </p>
+
+  <div class="mt-6 flex flex-wrap items-center gap-3">
+    <Button href={`mailto:${SITE.email}`} variant="primary">
+      {SITE.email}
+    </Button>
+    <Button href={`https://github.com/${SITE.github}`} variant="secondary" external>
+      github
+    </Button>
+    {
+      hasLinkedin && (
+        <Button
+          href={`https://www.linkedin.com/in/${SITE.linkedin}`}
+          variant="secondary"
+          external
+        >
+          linkedin
+        </Button>
+      )
+    }
+    <Button href="/resume.pdf" variant="secondary" external>résumé</Button>
+  </div>
+</section>

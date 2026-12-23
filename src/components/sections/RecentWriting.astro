@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content'
+import SectionHeader from '../SectionHeader.astro'
+import WritingRow from '../WritingRow.astro'
+
+interface Props {
+  id?: string
+}
+
+const { id } = Astro.props
+
+const posts = (await getCollection('writing', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3)
+---
+
+<section id={id} class="scroll-mt-20 py-16">
+  <SectionHeader label="writing" allHref="/writing" />
+
+  {
+    posts.length > 0 ? (
+      <div class="mt-4">
+        {posts.map((post) => (
+          <WritingRow
+            href={`/writing/${post.slug}`}
+            title={post.data.title}
+            date={post.data.date}
+            tags={post.data.tags}
+          />
+        ))}
+      </div>
+    ) : (
+      <p class="mt-4 font-mono text-xs text-fg-subtle">
+        {/* TODO (owner): add writeups in src/content/writing/ */}
+        TODO: recent writing will appear here.
+      </p>
+    )
+  }
+</section>

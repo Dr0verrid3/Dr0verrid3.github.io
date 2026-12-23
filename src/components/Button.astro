@@ -1,0 +1,34 @@
+---
+interface Props {
+  href: string
+  variant?: 'primary' | 'secondary'
+  /** Opens in a new tab with safe rel attrs. */
+  external?: boolean
+  class?: string
+  'aria-label'?: string
+}
+
+const {
+  href,
+  variant = 'primary',
+  external = false,
+  class: className,
+  'aria-label': ariaLabel,
+} = Astro.props
+
+const base =
+  'inline-flex min-h-10 items-center rounded px-4 py-2 font-mono text-xs transition-colors'
+const styles =
+  variant === 'primary'
+    ? 'border border-accent-border text-accent hover:bg-accent-muted'
+    : 'border border-border-strong text-fg-muted hover:text-fg hover:border-fg-subtle'
+---
+
+<a
+  href={href}
+  class:list={[base, styles, className]}
+  aria-label={ariaLabel}
+  {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
+>
+  <slot />
+</a>

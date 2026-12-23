@@ -1,0 +1,36 @@
+---
+import Tag from './Tag.astro'
+
+interface Props {
+  href: string
+  title: string
+  date: Date
+  tags: readonly string[]
+}
+
+const { href, title, date, tags } = Astro.props
+
+const iso = date.toISOString().slice(0, 10)
+const label = date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: '2-digit',
+})
+---
+
+<a
+  href={href}
+  class="group flex items-baseline gap-4 border-b border-border py-3 hover:bg-bg-surface/40"
+>
+  <time datetime={iso} class="shrink-0 font-mono text-xs text-fg-subtle">
+    {label}
+  </time>
+  <span class="text-sm text-fg group-hover:text-accent">{title}</span>
+  {
+    tags.length > 0 && (
+      <span class="ml-auto hidden shrink-0 sm:inline-flex">
+        <Tag name={tags[0]} />
+      </span>
+    )
+  }
+</a>

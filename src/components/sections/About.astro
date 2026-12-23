@@ -1,0 +1,19 @@
+---
+import SectionHeader from '../SectionHeader.astro'
+import { Content as AboutContent } from '../../data/about.mdx'
+
+interface Props {
+  id?: string
+}
+
+const { id } = Astro.props
+---
+
+<section id={id} class="scroll-mt-20 py-16">
+  <SectionHeader label="about" />
+  <div
+    class="prose-portfolio mt-4 max-w-prose text-base text-fg-muted [&_a]:text-accent [&_a:hover]:underline [&_em]:italic [&_p]:mt-3"
+  >
+    <AboutContent />
+  </div>
+</section>

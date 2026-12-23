@@ -1,0 +1,23 @@
+---
+interface Props {
+  /** The command shown after the `$`, e.g. "whoami". */
+  command: string
+  /** Show a blinking cursor at the end. */
+  cursor?: boolean
+}
+
+const { command, cursor = true } = Astro.props
+---
+
+<p class="font-mono text-xs text-fg-subtle">
+  <span>~</span>
+  <span class="text-fg">$</span>
+  <span class="text-accent">{command}</span>{
+    cursor && (
+      <span
+        aria-hidden="true"
+        class="ml-0.5 inline-block h-[13px] w-[7px] translate-y-[2px] bg-accent motion-safe:animate-blink"
+      />
+    )
+  }
+</p>
