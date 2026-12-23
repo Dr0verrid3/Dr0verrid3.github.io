@@ -1,0 +1,40 @@
+---
+import { SITE } from '../consts'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="border-t border-border">
+  <div
+    class="mx-auto grid max-w-3xl gap-6 px-8 py-10 font-mono text-xs text-fg-subtle md:grid-cols-3 md:items-start"
+  >
+    <!-- links -->
+    <div class="flex flex-col gap-2">
+      <a
+        href={`https://github.com/${SITE.github}`}
+        class="inline-flex min-h-[40px] items-center hover:text-fg"
+        rel="me noopener"
+        target="_blank">github</a
+      >
+      <a
+        href={`mailto:${SITE.email}`}
+        class="inline-flex min-h-[40px] items-center hover:text-fg">email</a
+      >
+      <a
+        href="/writing/rss.xml"
+        class="inline-flex min-h-[40px] items-center hover:text-fg">rss</a
+      >
+    </div>
+
+    <!-- built-with -->
+    <div class="flex flex-col gap-2 md:items-center">
+      <span>&copy; {year} {SITE.name}</span>
+      <span>built with astro + tailwind</span>
+    </div>
+
+    <!-- cheeky line / easter-egg hint (keyboard-discoverable terminal lands in Phase 4) -->
+    <div class="flex flex-col gap-2 md:items-end">
+      <span>press <code class="text-accent">`</code> for a terminal</span>
+    </div>
+  </div>
+</footer>

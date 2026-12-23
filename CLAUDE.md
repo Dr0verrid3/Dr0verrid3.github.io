@@ -110,7 +110,7 @@ Five SKILL.md files live under `.claude/skills/`. Load them when their triggers 
 - Role: `Security Engineer`
 - Location: `Bengaluru, India`
 - GitHub username: `Dr0verrid3` (used in repo name and deploy workflow)
-- Primary domain: `TODO` (user has one; main portfolio deploys to `<username>.github.io` or custom domain, lab subdomain to `lab.<domain>`)
-- Email: `TODO`
+- Primary domain: `ppranav.in` (user has one; main portfolio deploys to `Dr0verrid3.github.io` or custom domain, lab subdomain to `lab.<domain>`)
+- Email: `bournepiyush@gmail.com`
 
 Collect these into `src/consts.ts` on first scaffold so they are easy to swap in later.

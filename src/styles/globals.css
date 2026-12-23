@@ -1,0 +1,49 @@
+/* Self-hosted fonts — only the two weights the design system allows (400, 500). */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-bg text-fg font-sans text-base antialiased;
+  }
+
+  /* Visible focus ring in emerald for every interactive element. */
+  :where(a, button, [tabindex], input, select, textarea):focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
+  }
+}
+
+@layer components {
+  /* Section label: uppercase, tracked, subtle. */
+  .section-label {
+    @apply font-mono text-xs uppercase tracking-label text-fg-subtle;
+  }
+}
