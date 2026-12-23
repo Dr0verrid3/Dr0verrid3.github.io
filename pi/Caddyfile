@@ -1,0 +1,28 @@
+# Portfolio lab subdomain — served behind Cloudflare Tunnel.
+# Listens on 127.0.0.1:8080; UFW blocks external access on this port.
+# Cloudflare Tunnel is the ONLY path to this service from the internet.
+
+:8080 {
+    root * /var/www/lab
+    file_server
+    encode gzip zstd
+
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        -Server
+    }
+
+    # Astro's static output: try file, then directory/, then 404
+    try_files {path} {path}/ /404.html
+
+    log {
+        output file /var/log/caddy/lab.access.log {
+            roll_size 10mb
+            roll_keep 5
+        }
+    }
+}
